@@ -21,7 +21,7 @@ local function notify(summary, body, timeout, key)
 end
 
 -- Apps and system
-bind("SUPER + SPACE",         exec("uwsm app -- vicinae toggle"),          "Application launcher")
+bind("SUPER + SUPER_L",       exec("vicinae toggle"),                      "Application launcher", { release = true })
 bind("SUPER + N",             exec("swaync-client --toggle-panel"),        "Notification history")
 bind("SUPER + L",             exec("loginctl lock-session"),               "Lock the screen")
 
