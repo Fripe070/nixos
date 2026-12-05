@@ -109,7 +109,9 @@ bind("SUPER + SHIFT + L", function()
         -- workspace_rule replaces the whole rule, so re-state the gaps from config.lua
         hl.workspace_rule({ workspace = tostring(workspace.name), layout = next_layout, gaps_out = 35 })
     else
-        hl.workspace_rule({ workspace = "name:" .. tostring(workspace.name), layout = next_layout })
+        -- "name:" doesn't match numbered workspaces, so select those by id (named ones have negative ids)
+        local selector = workspace.id > 0 and tostring(workspace.id) or "name:" .. workspace.name
+        hl.workspace_rule({ workspace = selector, layout = next_layout })
     end
 
     notify("Layout Switched", "Workspace " .. workspace.name .. " layout set to " .. next_layout, 2000, "hypr-layout")
