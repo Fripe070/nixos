@@ -1,6 +1,8 @@
 { pkgs, identity, ... }:
 {
   home-manager.users.${identity.username} = { ... }: {
+    stylix.targets.firefox.profileNames = [ "default" ];
+
     programs.firefox = {
       enable = true;
       configPath = ".mozilla/firefox"; # keep using the existing profile location
