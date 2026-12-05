@@ -16,6 +16,8 @@ in
     enable = true;
     autoEnable = true;
     polarity = "dark";
+    # Stylix master lags behind nixos-unstable's release number
+    enableReleaseChecks = false;
     targets.gtksourceview.enable = false; # Prevents full inkscape rebuild from source
 
     base16Scheme = theme;
