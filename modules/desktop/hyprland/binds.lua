@@ -161,11 +161,21 @@ for key, dir in pairs({ left = "l", right = "r", up = "u", down = "d" }) do
 end
 
 -- Toggle mirroring of every external display onto the laptop screen
-bind("SUPER + P", exec([[sh -c '
-  if hyprctl monitors -j | jq -e ".[] | select(.mirrorOf != \"none\")" >/dev/null; then
-    hyprctl reload
-  else
-    for m in $(hyprctl monitors -j | jq -r ".[] | select(.name != \"eDP-1\") | .name"); do
-      hyprctl keyword monitor "$m,preferred,auto,1,mirror,eDP-1"
-    done
-  fi']]), "Toggle display mirroring")
+local mirroring = false -- a reload resets this along with the monitor rules
+bind("SUPER + P", function()
+    if mirroring then
+        hl.dispatch(exec("hyprctl reload"))
+        return
+    end
+
+    for _, monitor in ipairs(hl.get_monitors()) do
+        if monitor.name ~= "eDP-1" then
+            hl.monitor({ output = monitor.name, mode = "preferred", position = "auto", scale = 1, mirror = "eDP-1" })
+            mirroring = true
+        end
+    end
+
+    if not mirroring then
+        notify("Display Mirroring", "No external display connected", 2000)
+    end
+end, "Toggle display mirroring")
