@@ -52,6 +52,8 @@
       opts = {
         number = true;
         relativenumber = true;
+        ignorecase = true; # smartcase only works with this on
+        smartcase = true;
       };
 
       plugins = {
